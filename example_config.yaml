@@ -1,0 +1,95 @@
+# Visual Perceptron - Example Configuration
+# Phronesis Learning System for Mandelbrot Exploration
+
+project:
+  name: "mandelbrot-atlas"
+  run_tag: null
+  seed: 42
+
+paths:
+  workspace_dir: "./workspace"
+  artifacts_dir: "./workspace/artifacts"
+  registry_path: "./workspace/runs_registry.csv"
+  models_dir: "./workspace/models"
+  obsidian_vault: null  # Set to your Obsidian vault path if using
+
+render:
+  fps: 25
+  duration_sec: 30
+  width: 960   # MUST be divisible by 16
+  height: 544  # MUST be divisible by 16
+  codec: "libx264"
+  pix_fmt: "yuv420p"
+  macro_block_size: 16
+  output_filename: "video.mp4"
+
+mandelbrot:
+  center_re: -0.7436447860
+  center_im: 0.1318252536
+  start_half_width: 0.02
+  end_half_width: 0.00001
+  escape_radius: 2.0
+  dtype: "complex128"  # complex64 for probes, complex128 for commits
+  method: "distance_estimator"  # or "escape_time"
+  eps: 1.0e-10
+  clamp_min_dist: 1.0e-12
+
+schedule:
+  zoom_curve: "smoothstep_exp"
+  iter_base: 256
+  iter_per_octave: 64
+  max_iter_cap: 4096
+
+palette:
+  name: "viridis_like"  # viridis_like, inferno_like, hot, grayscale
+  gamma: 1.0
+  vmin_strategy: "probe_percentile"  # or "fixed"
+  vmax_strategy: "probe_percentile"
+  vmin_percentile: 1.0
+  vmax_percentile: 99.5
+  lut_size: 1024
+
+probe:
+  enabled: true
+  width: 256
+  height: 256
+  frames_sampled: 16
+  iter_scale: 0.5
+  candidates_per_round: 10
+
+commit:
+  enabled: true
+  write_previews: true
+  preview_frame_indices: [0, -1]  # First and last frames
+  audio: "none"
+
+metrics:
+  compute_edge_density: true
+  compute_entropy_proxy: true
+  compute_flicker_proxy: true
+  compute_cost: true
+  store_per_frame: false
+
+atlas:
+  model_type: "random_forest"
+  n_estimators: 100
+  max_depth: null
+  min_samples_leaf: 5
+  feature_set: "params_plus_descriptors"
+  quantiles: [0.5, 0.9, 0.95]
+  objective: "maximize_interest_subject_to_risk"
+
+obsidian:
+  enabled: false
+  runs_dir: "Runs/{year}/{month}"
+  template_path: null
+  note_naming: "run_{run_id}.md"
+
+safety:
+  require_macroblock_compat: true
+  max_walltime_sec_probe: 300
+  max_walltime_sec_commit: 3600
+  max_memory_mb: 8192
+  max_pred_time_p95: null
+  max_pred_flicker_p95: null
+  min_pred_interest_p50: null
