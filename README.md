@@ -233,7 +233,7 @@ Every render writes an **append-only JSONL file** to preserve agent and human ex
 
 Each run in `workspace/artifacts/<run_id>/` includes:
 
-- **`trajectory.jsonl`** — Append-only ledger of all viewport states, one JSON line per frame:
+- **`trajectories.jsonl`** — Append-only ledger of all viewport states, one JSON line per frame:
   ```json
   {"_type":"session_start","run_id":"2026-02-14T..._abc123","source":"agent",...}
   {"_type":"step","run_id":"...","frame_idx":0,"center_re":-0.74,...,"metadata":{...}}
