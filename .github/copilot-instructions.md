@@ -60,7 +60,7 @@
 ## Logging, Checkpoints & Trajectory Recording
 - **Structured Logging:** All modules log to stderr with `[checkpoint]` markers at critical points. Use `python -c "import logging; logging.basicConfig(level=logging.DEBUG)"` to see all checkpoints.
 - **Type Guards:** Every public function validates argument types and values on entry. Silent failures are impossible — wrong types raise `TypeError`, bad values raise `ValueError`.
-- **Trajectory Logger (JSONL):** Each render run produces an append-only `trajectories.jsonl` file in the artifacts directory:
+- **Trajectory Logger (JSONL):** Each render run produces an append-only `trajectories.jsonl` file at `workspace/artifacts/<run_id>/trajectories.jsonl`:
   - Never overwrites (opened with `mode="a"`)
   - Session-bracketed: each run has `session_start` and `session_end` headers
   - One JSON line per frame: `frame_idx`, `center_re`, `center_im`, `half_width`, `max_iter`, `metadata`
